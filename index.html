@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seminar Registration</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 🌄 Background */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b');
+    background-size: cover;
+    background-position: center;
+}
+
+/* ✨ Glass Card */
+.container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    width: 360px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* 🎨 Inputs */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #eee;
+}
+
+input:focus, select:focus {
+    background: rgba(255,255,255,0.4);
+    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+
+select option {
+    color: black;
+}
+
+/* 🚀 Button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+/* 🎉 Popup FIXED */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* 🔥 ensures it's on top */
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0.6); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+.popup-content h3 {
+    color: #ff4d6d;
+    margin-bottom: 10px;
+}
+
+.popup-content p {
+    color: #333;
+}
+
+.close-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    background: #e63950;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Form -->
+<div class="container">
+    <h2>Seminar Registration</h2>
+
+    <form id="regForm">
+        <input type="text" placeholder="Full Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="email" placeholder="Email Address" required>
+
+        <select required>
+            <option value="">Select Department</option>
+            <option>Computer Science</option>
+            <option>Mechanical</option>
+            <option>Electrical</option>
+            <option>Civil</option>
+            <option>Business</option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h3>🎉 Successfully Registered!</h3>
+        <p>Your registration has been completed.</p>
+        <button class="close-btn" onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("regForm");
+const popup = document.getElementById("popup");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Show popup
+    popup.style.display = "flex";
+
+    // Reset form after short delay
+    setTimeout(() => {
+        form.reset();
+    }, 300);
+});
+
+function closePopup() {
+    popup.style.display = "none";
+}
+</script>
+
+</body>
+</html>
